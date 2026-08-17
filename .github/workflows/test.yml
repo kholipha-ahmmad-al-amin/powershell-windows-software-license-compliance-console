@@ -1,0 +1,9 @@
+name: PowerShell license checks
+on: [push, pull_request]
+jobs:
+ test:
+  runs-on: ubuntu-latest
+  steps:
+   - uses: actions/checkout@v4
+   - shell: pwsh
+     run: Invoke-Pester -Path ./LicenseCompliance.Tests.ps1 -Output Detailed
